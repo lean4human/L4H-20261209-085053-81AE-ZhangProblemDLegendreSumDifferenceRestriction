@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Polynomial ℤ includes constant and zero polynomials. The constant difference is signed, with c=0 explicitly in the proposed range.",
+      "clause": "parameters",
+      "conclusion": "The conclusion constrains the very same integer c chosen alongside the ordered polynomial pair.",
+      "definitions": "The two separate Polynomial ℤ binders are the two coordinates of the ordered pair in the manuscript.",
+      "dependencies": "Mathlib's integer arithmetic and Polynomial type supply the domains of the binders.",
+      "hypotheses": "The paper's integer-coefficient requirement is enforced by the type, and its fixed constant is represented in the integer codomain of the sums.",
+      "nonvacuity": "The pair of quadratics X² and (X+1)² lies in the domain and makes the full antecedent true with c=1.",
+      "quantifiers": "The outer universal binders choose f, g and c before the prime binder, so each tested triple uses the same three values for all primes.",
+      "scope_and_credit": "Zhang names integer coefficients and a fixed constant in (B), and (D) asks about that constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The corollary admits p=3 and excludes p=2. Composite integers never meet the Lean prime hypothesis.",
+      "clause": "odd-primes",
+      "conclusion": "The restriction applies when that one triple meets the hypotheses uniformly over the odd primes.",
+      "definitions": "Nat.Prime together with p ≠ 2 selects precisely the odd primes, and Fact carries that primality into the symbol definition.",
+      "dependencies": "The target passes hp through Fact p.Prime to both the disagreement predicate and the character sums.",
+      "hypotheses": "After excluding 2, the same prime binder covers both the function disagreement and the signed difference equality.",
+      "nonvacuity": "For p=3 the two square polynomials yield sums 2 and 1, and the same construction works for every larger prime.",
+      "quantifiers": "The natural prime p is universally bound inside the antecedent and after f, g and c have been chosen.",
+      "scope_and_credit": "Zhang explicitly quantifies over odd primes in the preceding corollary. The manuscript carries that quantifier into equation (2) and identifies it as a reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At each odd prime, both 1 and p−1 are included. An evaluation divisible by p contributes the ordinary symbol value zero.",
+      "clause": "character-sums",
+      "conclusion": "The sum has integer values, so the subtraction in equation (2) is an integer subtraction.",
+      "definitions": "Finset.Ico 1 p is the set of natural indices 1 ≤ x < p. The target casts x to ℤ for polynomial evaluation and applies the Legendre symbol modulo p.",
+      "dependencies": "The expression uses Mathlib's finite sums, Finset.Ico, polynomial evaluation, integer casts and legendreSym.",
+      "hypotheses": "The definition uses prime p via its instance. The main proposition supplies the odd-prime range for the calls.",
+      "nonvacuity": "For f=X² each index is nonzero modulo p and each term is one, yielding a sum of p−1.",
+      "quantifiers": "For given p and f, every index in the finite interval contributes exactly one term of the sum.",
+      "scope_and_credit": "Zhang introduces the Legendre symbol on page 2 and uses the two sums over x=1 through p−1 in equation (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint x=p−1 can witness disagreement when one polynomial value is zero modulo p and the other gives symbol one.",
+      "clause": "function-disagreement",
+      "conclusion": "Disagreement is a hypothesis for the restriction on c, combined with the difference equality under the same prime binder.",
+      "definitions": "Function inequality on the finite domain is equivalent to the existence of an input at which the two integer symbol values are unequal.",
+      "dependencies": "The definition reuses the same interval, polynomial evaluation and Legendre symbol as the character sum.",
+      "hypotheses": "The disagreement is required at the same prime for which the character sums have the stated difference. Zero is among the permitted symbol values.",
+      "nonvacuity": "At x=p−1 the symbols of X² and (X+1)² are 1 and 0 respectively at every odd prime.",
+      "quantifiers": "For each eligible prime, an existential x is chosen within the summation interval. This allows x to depend on p.",
+      "scope_and_credit": "Zhang gives a parenthetical inequality in (B) with an implicit x binder. The frozen manuscript explicitly takes the function-inequality reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Swapping the ordered pair reverses the sign of the difference. The expression also admits c=0 when both hypotheses hold.",
+      "clause": "fixed-signed-difference",
+      "conclusion": "Every triple satisfying the equality and disagreement uniformly is subject to the proposed restriction on the fixed difference.",
+      "definitions": "Signed subtraction uses S_p(f) as the first operand and S_p(g) as the second, in the printed order of equation (2).",
+      "dependencies": "The expression subtracts the integer outputs of the two calls to the local characterSum definition.",
+      "hypotheses": "For a given odd prime the equality is conjoined with the disagreement predicate, so both must hold at every eligible prime.",
+      "nonvacuity": "For the fixed quadratic pair, the two sums are p−1 and p−2, whose signed difference is always one.",
+      "quantifiers": "The equality is required for each odd prime using the c bound outside the prime quantifier.",
+      "scope_and_credit": "Equation (2) in Zhang's (B) gives the signed equality and describes c as a fixed constant. The restriction in (D) refers back to it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The disjunction expresses only permitted values. It imposes no existence requirement for either zero or two.",
+      "clause": "restriction",
+      "conclusion": "Lean asserts c = 0 ∨ c = 2 under the hypotheses. A triple satisfying the hypotheses with c=1 disproves that assertion.",
+      "definitions": "The positive reading of the yes-or-no question is represented as the disjunction of the two integer equalities.",
+      "dependencies": "The target states the implication and disjunction using its two local definitions. The separate disproof adapter cites the upstream negation.",
+      "hypotheses": "The implication's entire antecedent is uniform agreement with equation (2) together with a disagreement witness at each odd prime.",
+      "nonvacuity": "TrureTuring's constant-one construction satisfies the antecedent at all odd primes and violates both alternatives in the conclusion.",
+      "quantifiers": "For each ordered pair and fixed c the implication tests the combined universal prime hypothesis before constraining c.",
+      "scope_and_credit": "Zhang posed (D) in the 2025 preprint. The TrureTuring dossier attributes the constant-one formal refutation to ZhangCharacterSumDifferenceRefutation.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "70d312fd9ec25cf4bb2b34882222b31dd48769066ecb2a9ed3633f4a59a869a8",
+  "repository": "lean4human/L4H-20261209-085053-81AE-ZhangProblemDLegendreSumDifferenceRestriction",
+  "reviewer_operation": "site-review-JilpCAyViBwUL2QvhKefHpaQbcn3gft3zHqxT6N_Y1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the polynomial and constant domains, the common odd-prime quantifier, the symbol and sum interval of equation (2), the parenthetical symbol-function disagreement, the signed equality with a fixed c, and the restriction asked in (D). Equation (2) leaves the prime and input binders implicit. The manuscript records their readings from the preceding corollary and the inequality of symbol functions on the summation domain. The premise applies to a pair, while (B) separately asks for infinitely many pairs. The frozen target is the positive restriction, whose negation is the direction of the recorded counterexample.",
+  "source_digest": "a17098cd52ea09553950ede1d391f43c845699e375d58eaef573a1c8f4e66a9d",
+  "target_id": "proposition"
+}

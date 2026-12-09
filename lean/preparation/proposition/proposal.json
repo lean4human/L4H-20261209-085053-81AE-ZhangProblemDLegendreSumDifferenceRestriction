@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(f,g)$ be an ordered pair in $\\mathbb Z[X]\\times\\mathbb Z[X]$ and $c\\in\\mathbb Z$.",
+      "id": "parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (f g : Polynomial ℤ) (c : ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equation (2) is read with the odd-prime quantifier of the preceding corollary. The pair $(f,g)$ and $c$ are fixed across the primes.",
+      "id": "odd-primes",
+      "lean_fragment": "(∀ (p : ℕ) (hp : p.Prime), p ≠ 2 →\n      haveI : Fact p.Prime := ⟨hp⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an odd prime $p$, let $\\chi_p(a)=\\left(\\frac{a}{p}\\right)$ denote the Legendre symbol and set\n$$\nS_p(f)=\\sum_{x=1}^{p-1}\\chi_p(f(x)),\\qquad f\\in\\mathbb Z[X].\n$$",
+      "id": "character-sums",
+      "lean_fragment": "def ZhangQuestionD.characterSum (p : ℕ) [Fact p.Prime] (f : Polynomial ℤ) : ℤ :=\n  ∑ x ∈ Finset.Ico 1 p, legendreSym p (f.eval (x : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zhang’s parenthetical description of “fundamentally different” is read as inequality of the two Legendre-symbol functions on $\\{1,\\ldots,p-1\\}$ for each $p$. The witness $x$ may depend on $p$. The Legendre symbol is zero on multiples of $p$.",
+      "id": "function-disagreement",
+      "lean_fragment": "def ZhangQuestionD.fundamentallyDifferent (p : ℕ) [Fact p.Prime]\n    (f g : Polynomial ℤ) : Prop :=\n  ∃ x ∈ Finset.Ico 1 p, legendreSym p (f.eval (x : ℤ)) ≠ legendreSym p (g.eval (x : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $S_p(f)-S_p(g)=c$ for every such $p$.",
+      "id": "fixed-signed-difference",
+      "lean_fragment": "ZhangQuestionD.fundamentallyDifferent p f g ∧\n        ZhangQuestionD.characterSum p f - ZhangQuestionD.characterSum p g = c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $S_p(f)-S_p(g)=c$ for every such $p$. Must $c=0$ or $c=2$?",
+      "id": "restriction",
+      "lean_fragment": "ZhangQuestionD.characterSum p f - ZhangQuestionD.characterSum p g = c) →\n    c = 0 ∨ c = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab153b764bc6bbfe06b718aaec6a555a9472139b",
+  "reading": {
+    "en": {
+      "contribution": "The target states the proposed restriction in Lean and specifies the prime and disagreement quantifiers left implicit in the paper. The nonzero input residues may give zero Legendre symbols.",
+      "credit": "Wenpeng Zhang posed Problem (D) in the 2025 preprint. TrureTuring's Problem (D) dossier records the constant-one counterexample and credits its Lean formalization to ZhangCharacterSumDifferenceRefutation.result.",
+      "motivation": "Equation (1) motivates the question by exhibiting a difference of two. Problem (D) asks which values can occur as a single difference shared by all odd primes.",
+      "statement": "For an odd prime $p$, let $\\chi_p(a)=\\left(\\frac{a}{p}\\right)$ denote the Legendre symbol and set\n$$\nS_p(f)=\\sum_{x=1}^{p-1}\\chi_p(f(x)),\\qquad f\\in\\mathbb Z[X].\n$$\n\nLet $(f,g)$ be an ordered pair in $\\mathbb Z[X]\\times\\mathbb Z[X]$ and $c\\in\\mathbb Z$. Suppose that for every odd prime $p$ there is an integer $x$ with $1\\le x\\le p-1$ and $\\chi_p(f(x))\\ne\\chi_p(g(x))$, and that $S_p(f)-S_p(g)=c$ for every such $p$. Must $c=0$ or $c=2$?",
+      "title": "Wenpeng Zhang’s Problem (D) on whether the fixed Legendre character-sum difference must be 0 or 2"
+    },
+    "zh": {
+      "contribution": "冻结目标明确写出原文省略的素数量词和函数不等的见证范围，并保留求和区间内勒让德符号可能取零的情形。",
+      "credit": "张文鹏在 2025 年预印本中提出问题 (D)。TrureTuring 的问题档案记录差为一的反例及其 Lean 声明 ZhangCharacterSumDifferenceRefutation.result。",
+      "motivation": "式 (1) 给出差为二的恒等式。问题 (D) 追问当同一差值适用于所有奇素数时，这个常数可以取哪些值。",
+      "statement": "对奇素数 $p$，记 $\\chi_p(a)=\\left(\\frac{a}{p}\\right)$ 为勒让德符号，并定义\n$$\nS_p(f)=\\sum_{x=1}^{p-1}\\chi_p(f(x)),\\qquad f\\in\\mathbb Z[X].\n$$\n\n取有序对 $(f,g)\\in\\mathbb Z[X]\\times\\mathbb Z[X]$ 和整数 $c$。设对每个奇素数 $p$，都存在满足 $1\\le x\\le p-1$ 的整数 $x$ 使 $\\chi_p(f(x))\\ne\\chi_p(g(x))$，且对每个这样的 $p$ 都有 $S_p(f)-S_p(g)=c$。是否必有 $c=0$ 或 $c=2$？",
+      "title": "张文鹏问题 (D) 关于固定勒让德字符和差是否只能取 0 或 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085053-81AE-ZhangProblemDLegendreSumDifferenceRestriction",
+  "review_scope": {
+    "boundary_cases": "The first included prime is 3. At every included prime the range contains 1 and p−1 and excludes 0 and p. The symbol is allowed to be zero when a polynomial evaluates to a multiple of p.",
+    "correspondence": {
+      "conclusion": "The proposed positive restriction is the implication from the uniform hypotheses to the disjunction c = 0 or c = 2.",
+      "correspondence": "Polynomial ℤ preserves the coefficient domain. The proof of p.Prime supplies the instance for legendreSym, and p ≠ 2 restricts the prime to odd primes. Finset.Ico 1 p matches the two limits in (2). The existential witness is evaluated at the current prime, and the subtraction follows the order of the displayed sums.",
+      "definitions": "The symbol is the integer-valued Legendre symbol modulo p. The sum is over integer x from 1 through p−1. Fundamental difference is inequality of the two symbol functions on that range, witnessed at one input for each prime.",
+      "hypotheses": "Fix an ordered pair of integer-coefficient polynomials and an integer c. At every odd prime, require both function disagreement on the summation domain and the same ordered sum difference c.",
+      "reviewer": "site-review-JilpCAyViBwUL2QvhKefHpaQbcn3gft3zHqxT6N_Y1w",
+      "scope": "The target formalizes the per-pair reading of Zhang's Problem (D), with the implicit prime and disagreement quantifiers resolved as stated in the manuscript. The infinitude question (B) has its own proposition. TrureTuring's dossier records the counterexample to (D) under this reading.",
+      "source_statement": "Wenpeng Zhang, Some interesting number theory problems, arXiv:2506.17235v1, §1, printed and PDF page 3, Problem (D) after Problem (C), referring to the c in Problem (B) and equation (2). The Legendre symbol is named at the end of page 2."
+    },
+    "dependencies": "The frozen proposition uses Mathlib integer polynomials, natural primality, finite intervals and sums, and the Legendre symbol. TrureTuring's Problem (D) result supplies the counterexample in the separate proof submission.",
+    "domains": "The ordered pair ranges over ℤ[X] × ℤ[X], the constant and sum values lie in ℤ, the modulus is a natural odd prime, and the natural summation indices represent the positive integers below p.",
+    "nonvacuity": "For every odd prime the fixed pair (X², (X+1)²) gives sums p−1 and p−2 and disagreement at x=p−1. The antecedent therefore holds with the single integer c=1, which violates the proposed conclusion.",
+    "preparer": "site-publication-ab153b764bc6bbfe06b718aaec6a555a9472139b",
+    "reviewer": "site-review-JilpCAyViBwUL2QvhKefHpaQbcn3gft3zHqxT6N_Y1w",
+    "source_sha256": "a17098cd52ea09553950ede1d391f43c845699e375d58eaef573a1c8f4e66a9d",
+    "target_digest": "2ab24d3e01319dd9d6acf6bdb3be651d29dc8556c21a9e215068c6d007dd3e96"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wenpeng Zhang"
+    ],
+    "locator": "§1, Problem (D), printed and PDF p. 3, after Problem (C), referring to c in equation (2) of Problem (B). The Legendre symbol is introduced at the end of p. 2.",
+    "path": "README.md",
+    "prior_credit": "Wenpeng Zhang posed Problem (D) in the 2025 preprint. Its motivating identity (1) has difference two. TrureTuring (The Omega Institute) formalized the refutation as D5.S3.ArithSums.ZhangCharacterSumDifferenceRefutation.result at 52ccbb72a736f62292051cb520fd24eae18eba23, using the pair (X², (X + 1)²) with constant difference one for every odd prime.",
+    "revision": "ab153b764bc6bbfe06b718aaec6a555a9472139b",
+    "sha256": "a17098cd52ea09553950ede1d391f43c845699e375d58eaef573a1c8f4e66a9d"
+  },
+  "source_digest": "a17098cd52ea09553950ede1d391f43c845699e375d58eaef573a1c8f4e66a9d",
+  "sources": {
+    "README.md": {
+      "sha256": "a17098cd52ea09553950ede1d391f43c845699e375d58eaef573a1c8f4e66a9d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The sum in Zhang's equation (2) uses the representatives from 1 to p - 1. -/\ndef ZhangQuestionD.characterSum (p : ℕ) [Fact p.Prime] (f : Polynomial ℤ) : ℤ :=\n  ∑ x ∈ Finset.Ico 1 p, legendreSym p (f.eval (x : ℤ))\n\n/-- The Legendre-symbol functions differ at some input in the summation interval. -/\ndef ZhangQuestionD.fundamentallyDifferent (p : ℕ) [Fact p.Prime]\n    (f g : Polynomial ℤ) : Prop :=\n  ∃ x ∈ Finset.Ico 1 p, legendreSym p (f.eval (x : ℤ)) ≠ legendreSym p (g.eval (x : ℤ))\n\n/-- Zhang's Problem (D), arXiv:2506.17235v1, §1, p. 3, following equation (2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (f g : Polynomial ℤ) (c : ℤ),\n    (∀ (p : ℕ) (hp : p.Prime), p ≠ 2 →\n      haveI : Fact p.Prime := ⟨hp⟩\n      ZhangQuestionD.fundamentallyDifferent p f g ∧\n        ZhangQuestionD.characterSum p f - ZhangQuestionD.characterSum p g = c) →\n    c = 0 ∨ c = 2\n",
+    "state": "preparing",
+    "target_digest": "2ab24d3e01319dd9d6acf6bdb3be651d29dc8556c21a9e215068c6d007dd3e96"
+  },
+  "target_id": "proposition"
+}

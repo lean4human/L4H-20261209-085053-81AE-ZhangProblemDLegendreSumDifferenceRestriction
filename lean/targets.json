@@ -24,6 +24,30 @@
           "value": "本题考察在所有奇素数下保持不变的勒让德字符和差，其取值能否受到所问的限制。字符和的求和范围为非零剩余类。"
         }
       },
+      "review": {
+        "boundary_cases": "The first included prime is 3. At every included prime the range contains 1 and p−1 and excludes 0 and p. The symbol is allowed to be zero when a polynomial evaluates to a multiple of p.",
+        "correspondence": {
+          "conclusion": "The proposed positive restriction is the implication from the uniform hypotheses to the disjunction c = 0 or c = 2.",
+          "correspondence": "Polynomial ℤ preserves the coefficient domain. The proof of p.Prime supplies the instance for legendreSym, and p ≠ 2 restricts the prime to odd primes. Finset.Ico 1 p matches the two limits in (2). The existential witness is evaluated at the current prime, and the subtraction follows the order of the displayed sums.",
+          "definitions": "The symbol is the integer-valued Legendre symbol modulo p. The sum is over integer x from 1 through p−1. Fundamental difference is inequality of the two symbol functions on that range, witnessed at one input for each prime.",
+          "hypotheses": "Fix an ordered pair of integer-coefficient polynomials and an integer c. At every odd prime, require both function disagreement on the summation domain and the same ordered sum difference c.",
+          "reviewer": "site-review-JilpCAyViBwUL2QvhKefHpaQbcn3gft3zHqxT6N_Y1w",
+          "scope": "The target formalizes the per-pair reading of Zhang's Problem (D), with the implicit prime and disagreement quantifiers resolved as stated in the manuscript. The infinitude question (B) has its own proposition. TrureTuring's dossier records the counterexample to (D) under this reading.",
+          "source_statement": "Wenpeng Zhang, Some interesting number theory problems, arXiv:2506.17235v1, §1, printed and PDF page 3, Problem (D) after Problem (C), referring to the c in Problem (B) and equation (2). The Legendre symbol is named at the end of page 2."
+        },
+        "dependencies": "The frozen proposition uses Mathlib integer polynomials, natural primality, finite intervals and sums, and the Legendre symbol. TrureTuring's Problem (D) result supplies the counterexample in the separate proof submission.",
+        "domains": "The ordered pair ranges over ℤ[X] × ℤ[X], the constant and sum values lie in ℤ, the modulus is a natural odd prime, and the natural summation indices represent the positive integers below p.",
+        "evidence": {
+          "audit_sha256": "2c43cca646a146440b37684ab1600e5cc4e45ded9da934c48384e35e0885a03e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "70d312fd9ec25cf4bb2b34882222b31dd48769066ecb2a9ed3633f4a59a869a8"
+        },
+        "nonvacuity": "For every odd prime the fixed pair (X², (X+1)²) gives sums p−1 and p−2 and disagreement at x=p−1. The antecedent therefore holds with the single integer c=1, which violates the proposed conclusion.",
+        "preparer": "site-publication-ab153b764bc6bbfe06b718aaec6a555a9472139b",
+        "reviewer": "site-review-JilpCAyViBwUL2QvhKefHpaQbcn3gft3zHqxT6N_Y1w",
+        "source_sha256": "a17098cd52ea09553950ede1d391f43c845699e375d58eaef573a1c8f4e66a9d",
+        "target_digest": "2ab24d3e01319dd9d6acf6bdb3be651d29dc8556c21a9e215068c6d007dd3e96"
+      },
       "source": {
         "authors": [
           "Wenpeng Zhang"
@@ -34,7 +58,7 @@
         "revision": "ab153b764bc6bbfe06b718aaec6a555a9472139b",
         "sha256": "a17098cd52ea09553950ede1d391f43c845699e375d58eaef573a1c8f4e66a9d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2ab24d3e01319dd9d6acf6bdb3be651d29dc8556c21a9e215068c6d007dd3e96"
     }
   }
